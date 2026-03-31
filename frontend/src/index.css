@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    @apply bg-terminal-bg text-terminal-text font-mono antialiased;
+    font-size: 13px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Subtle scanline overlay for Bloomberg feel */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  input,
+  select {
+    @apply bg-terminal-surface border border-terminal-border text-terminal-text font-mono
+           px-2 py-1 text-xs focus:outline-none focus:border-terminal-amber;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar       { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #080810; }
+  ::-webkit-scrollbar-thumb { background: #2a2a45; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #5a5a7a; }
+}
+
+@layer components {
+  .panel {
+    @apply bg-terminal-card border border-terminal-border p-4;
+  }
+
+  .panel-header {
+    @apply flex items-center justify-between mb-3 pb-2 border-b border-terminal-border;
+  }
+
+  .panel-label {
+    @apply text-xs text-terminal-dim tracking-widest uppercase;
+  }
+
+  .panel-title {
+    @apply text-terminal-amber font-bold tracking-wide text-sm;
+  }
+
+  .metric-value {
+    @apply text-2xl font-bold text-terminal-text tabular-nums;
+  }
+
+  .metric-label {
+    @apply text-xs text-terminal-dim uppercase tracking-wider;
+  }
+
+  .status-badge {
+    @apply inline-block border px-2 py-0.5 text-xs font-bold tracking-widest;
+  }
+
+  .status-badge-recovering { @apply border-terminal-green  text-terminal-green  bg-green-900/20; }
+  .status-badge-stable     { @apply border-terminal-amber  text-terminal-amber  bg-yellow-900/20; }
+  .status-badge-cooling    { @apply border-terminal-red    text-terminal-red    bg-red-900/20; }
+  .status-badge-low        { @apply border-terminal-green  text-terminal-green  bg-green-900/20; }
+  .status-badge-moderate   { @apply border-terminal-amber  text-terminal-amber  bg-yellow-900/20; }
+  .status-badge-high       { @apply border-terminal-orange text-terminal-orange bg-orange-900/20; }
+  .status-badge-severe     { @apply border-terminal-red    text-terminal-red    bg-red-900/20; }
+
+  .data-row {
+    @apply flex justify-between items-center py-1 border-b border-terminal-border/40 text-xs;
+  }
+
+  .analyst-note {
+    @apply bg-terminal-surface border-l-2 border-terminal-amber pl-4 pr-4 py-3 text-xs text-terminal-dim leading-relaxed;
+  }
+}
